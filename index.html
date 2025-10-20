@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>私人电邮学习任务 — Private Email App</title>
+<style>
+  :root{--bg:#f7fbff;--card:#fff;--accent:#2b7cff;--ok:#2ea44f;--muted:#666}
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Noto Sans SC",Helvetica,Arial; background:var(--bg); margin:0; color:#111}
+  .app{max-width:920px;margin:28px auto;padding:18px}
+  header{display:flex;align-items:center;gap:12px}
+  h1{margin:0;font-size:20px}
+  p.small{margin:6px 0;color:var(--muted)}
+  .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 6px 18px rgba(20,30,60,.06);margin-top:12px}
+  .row{display:flex;gap:12px;align-items:center}
+  button{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:10px;cursor:pointer}
+  button.secondary{background:#eee;color:#111}
+  .hidden{display:none}
+  .part{margin:10px 0;padding:10px;border-radius:8px;background:#fbfdff;border:1px solid #eef6ff}
+  label{display:block;margin:6px 0;font-weight:600}
+  input[type=text], textarea, select{width:100%;padding:8px;border-radius:8px;border:1px solid #ddd;font-size:14px}
+  textarea{min-height:100px;resize:vertical}
+  .progress{height:10px;background:#e6f0ff;border-radius:8px;overflow:hidden;margin:10px 0}
+  .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#6fb1ff);width:0%}
+  .smallmuted{font-size:13px;color:var(--muted)}
+  .score{font-weight:700;color:var(--ok)}
+  .feedback{margin-top:8px;padding:10px;border-radius:8px;background:#f0fff4;border:1px solid #dff4e6;color:#09401b}
+  .btnrow{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+  .sentence{padding:8px;margin:6px 0;border-radius:8px;background:#fff;border:1px dashed #e6eefc;cursor:move}
+  .droppable{min-height:60px;border-radius:8px;padding:8px;border:1px dashed #d0d7ff;background:#fbfdff}
+  footer{margin-top:18px;color:var(--muted);font-size:13px}
+  .kbd{background:#f1f5ff;padding:2px 6px;border-radius:6px;border:1px solid #e2ecff;font-weight:600;font-size:13px}
+  .leaderboard li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>私人电邮学习任务 <span style="font-size:14px;color:var(--muted)">• Private Email Practice</span></h1>
+      <p class="small">A step-by-step classroom app for learning email structure, examples (举例子) and numbers (列数字).</p>
+    </div>
+  </header>
+
+  <!-- Progress -->
+  <div class="card">
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="row smallmuted"><div id="pageLabel">Page 1 / 8</div></div>
+  </div>
+
+  <!-- PAGES -->
+  <div id="pages">
+
+    <!-- 1 Welcome -->
+    <section id="page1" class="card">
+      <h2>Welcome / 欢迎</h2>
+      <p>Welcome! Today you'll learn to write a proper private email in Chinese. 点击“Start”开始任务。</p>
+      <div class="btnrow"><button onclick="go(2)">Start Lesson → 开始</button></div>
+    </section>
+
+    <!-- 2 Learning Page -->
+    <section id="page2" class="card hidden">
+      <h2>Email Structure - 私人电邮结构</h2>
+      <p class="smallmuted">Click each part to see examples. 点击各部分查看示例。</p>
+
+      <div class="part">
+        <strong>1. 问候语 (Greeting)</strong>
+        <div style="margin-top:8px">
+          <button class="secondary" onclick="toggleExample('e1')">Show / 隐藏 示例</button>
+          <div id="e1" class="hidden smallmuted" style="margin-top:8px">好久不见！很高兴能收到你的电邮。/ Long time no see! Glad to get your email.</div>
+        </div>
+      </div>
+
+      <div class="part">
+        <strong>2. 引出话题 + 电邮目的 (Topic / Purpose)</strong>
+        <div style="margin-top:8px"><button class="secondary" onclick="toggleExample('e2')">Show / 隐藏 示例</button>
+          <div id="e2" class="hidden smallmuted" style="margin-top:8px">看了你的电邮，我得知你想去新加坡玩。我写这封电邮是为了推荐景点。/ I read that you want to visit Singapore... I'm writing to recommend places.</div>
+        </div>
+      </div>
+
+      <div class="part">
+        <strong>3. 主要内容 (Main Content)</strong>
+        <div style="margin-top:8px"><button class="secondary" onclick="toggleExample('e3')">Show / 隐藏 示例</button>
+          <div id="e3" class="hidden smallmuted" style="margin-top:8px">比如，我们可以去滨海湾花园看灯光表演。那里有超过50种植物展出。/ Example + a number.</div>
+        </div>
+      </div>
+
+      <div class="part">
+        <strong>4. 总结 + 希望 + 结束语 (Conclusion)</strong>
+        <div style="margin-top:8px"><button class="secondary" onclick="toggleExample('e4')">Show / 隐藏 示例</button>
+          <div id="e4" class="hidden smallmuted" style="margin-top:8px">总而言之，希望这些建议能帮到你。好了，就此停笔。祝好！/ In short, hope this helps. End of letter.</div>
+        </div>
+      </div>
+
+      <div class="btnrow"><button onclick="go(1)" class="secondary">Back</button><button onclick="go(3)">Next → Quiz</button></div>
+    </section>
+
+    <!-- 3 Quiz 1 -->
+    <section id="page3" class="card hidden">
+      <h2>Quiz 1 — Example or Number? / 举例子 或 列数字？</h2>
+      <p class="smallmuted">Choose whether each sentence is 举例子 (example), 列数字 (number), or 都不是 (none).</p>
+      <div id="quizArea"></div>
+      <div class="btnrow"><button onclick="go(2)" class="secondary">Back</button><button onclick="submitQuiz1()">Submit Answers</button></div>
+      <div id="quiz1Result" class="hidden feedback"></div>
+    </section>
+
+    <!-- 4 Guided Practice - Email Builder -->
+    <section id="page4" class="card hidden">
+      <h2>Guided Practice — Build Your Email / 写一封回信</h2>
+      <p class="smallmuted">Fill each field. Hint: include at least one sentence with <span class="kbd">比如/例如</span> and one sentence containing a number (e.g., "6", "50", "超过50").</p>
+
+      <label>Greeting / 问候语 (select or type)</label>
+      <select id="greetSelect" onchange="if(this.value==='custom'){document.getElementById('greetCustom').style.display='block'}else{document.getElementById('greetCustom').style.display='none'}">
+        <option value="你好！别来无恙！">你好！别来无恙！</option>
+        <option value="好久不见！很高兴收到你的来信。">好久不见！很高兴收到你的来信。</option>
+        <option value="custom">Other / 自定义</option>
+      </select>
+      <input id="greetCustom" class="hidden" type="text" placeholder="Type greeting / 输入问候语" />
+
+      <label>Purpose / 写信目的</label>
+      <input id="purpose" type="text" placeholder="我写这封电邮是为了……" />
+
+      <label>Question 1 content — must include an example (举例子)</label>
+      <textarea id="q1" placeholder="例如：我们可以去滨海湾花园看灯光表演。"></textarea>
+
+      <label>Question 2 content — must include a number (列数字)</label>
+      <textarea id="q2" placeholder="例如：那里有超过50种植物。"></textarea>
+
+      <label>Conclusion / 结尾 (optional custom)</label>
+      <textarea id="conclusion" placeholder="总而言之，希望这些建议能帮到你。好了，就此停笔。祝好！"></textarea>
+
+      <div class="btnrow">
+        <button onclick="go(3)" class="secondary">Back</button>
+        <button onclick="generateEmail()">Generate Email ✉️</button>
+      </div>
+
+      <div id="emailOutput" class="hidden part" style="margin-top:14px">
+        <h3>Generated Email</h3>
+        <div id="emailText" class="smallmuted" style="white-space:pre-wrap"></div>
+        <div id="emailEval" class="feedback" style="display:none;margin-top:8px"></div>
+        <div style="margin-top:12px" class="btnrow">
+          <button onclick="copyEmail()" class="secondary">Copy to clipboard</button>
+          <button onclick="downloadEmail()">Download .txt</button>
+          <button onclick="go(5)">Next → Email Doctor</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Email Doctor (drag & drop reorder) -->
+    <section id="page5" class="card hidden">
+      <h2>Email Doctor — Fix the Broken Email / 修正混乱的电邮</h2>
+      <p class="smallmuted">Drag the sentence blocks into correct order: Greeting → Purpose → Main → Conclusion → Closing → Signature</p>
+
+      <div id="dragArea" class="droppable"></div>
+
+      <div class="btnrow"><button onclick="go(4)" class="secondary">Back</button><button onclick="checkOrder()">Check Order</button></div>
+      <div id="orderFeedback" class="hidden feedback"></div>
+    </section>
+
+    <!-- 6 Interactive Story Plan a Trip -->
+    <section id="page6" class="card hidden">
+      <h2>Plan a Trip for 志文 — 计划一个行程</h2>
+      <p class="smallmuted">Choose 2–3 places to recommend. Each selection will add sentences into the reply email.</p>
+
+      <div>
+        <label><input type="checkbox" value="滨海湾花园" data-example="例如，我们可以去滨海湾花园看灯光表演。" /> 滨海湾花园 (Marina Bay Gardens)</label>
+        <label><input type="checkbox" value="新加坡动物园" data-example="那里有超过50种动物，适合家庭游。" /> 新加坡动物园 (Singapore Zoo)</label>
+        <label><input type="checkbox" value="牛车水" data-example="牛车水的建筑充满历史味道，适合漫步体验文化。" /> 牛车水 (Chinatown)</label>
+        <label><input type="checkbox" value="国家博物馆" data-example="参观博物馆可以了解本地历史，例如展厅有多个互动展区。" /> 国家博物馆 (National Museum)</label>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>Extra suggestion (optional)</label>
+        <input id="extraSuggest" type="text" placeholder="Add one more sentence or reason" />
+      </div>
+
+      <div class="btnrow"><button onclick="go(5)" class="secondary">Back</button><button onclick="createTripEmail()">Create Trip Email</button></div>
+
+      <div id="tripOutput" class="hidden part" style="margin-top:12px">
+        <h3>Trip Email Draft</h3>
+        <div id="tripEmailText" style="white-space:pre-wrap" class="smallmuted"></div>
+        <div id="tripEval" class="feedback" style="display:none;margin-top:8px"></div>
+        <div class="btnrow"><button onclick="go(7)">Next → Reflection</button></div>
+      </div>
+    </section>
+
+    <!-- 7 Reflection & Leaderboard -->
+    <section id="page7" class="card hidden">
+      <h2>Reflection & Leaderboard / 反思与排行榜</h2>
+      <p class="smallmuted">Write one short reflection about what you learned today.</p>
+      <textarea id="reflectionText" placeholder="我今天学到了... / I learned..."></textarea>
+      <div style="margin-top:8px">
+        <label>Your name (for leaderboard) / 名字：</label>
+        <input id="studentName" type="text" placeholder="Name / 名字" />
+      </div>
+      <div class="btnrow">
+        <button onclick="go(6)" class="secondary">Back</button>
+        <button onclick="saveReflection()">Save & Show Leaderboard</button>
+      </div>
+
+      <div id="leaderboardCard" class="hidden part" style="margin-top:12px">
+        <h3>Leaderboard (Local)</h3>
+        <ol id="leaderboardList" class="leaderboard"></ol>
+        <div style="margin-top:8px" class="smallmuted">Leaderboard stored in this browser only.</div>
+        <div class="btnrow"><button onclick="go(8)">Next → Summary</button></div>
+      </div>
+    </section>
+
+    <!-- 8 Summary -->
+    <section id="page8" class="card hidden">
+      <h2>Summary / 总结</h2>
+      <p class="smallmuted">Well done! 你完成了全部任务。</p>
+      <ul>
+        <li>私人电邮结构：问候语 → 引出话题/电邮目的 → 主要内容 → 总结/希望/结束语 → 祝词/署名</li>
+        <li>举例子：用“比如/例如”来说明细节</li>
+        <li>列数字：用数字或数据让内容更具体</li>
+      </ul>
+      <div class="btnrow"><button onclick="go(1)" class="secondary">Restart Lesson</button><button onclick="downloadAllData()">Download My Work (.txt)</button></div>
+    </section>
+
+  </div>
+
+  <footer class="smallmuted">Teacher tip: You can assign pages to students as independent tasks or run the full flow in class. Leaderboard uses browser storage only.</footer>
+</div>
+
+<script>
+/* ---------- Initialization ---------- */
+let state = { page:1, quiz1Score:0, emailBuilderScore:0, emailDoctorScore:0, totalScore:0 };
+const totalPages = 8;
+updateProgress();
+
+/* ---------- Page Navigation ---------- */
+function go(page){
+  for(let i=1;i<=totalPages;i++){document.getElementById('page'+i).classList.add('hidden');}
+  document.getElementById('page'+page).classList.remove('hidden');
+  state.page = page;
+  document.getElementById('pageLabel').textContent = 'Page '+page+' / '+totalPages;
+  updateProgress();
+  if(page===3) loadQuiz();
+  if(page===5) loadDragSentences();
+}
+
+/* ---------- Progress ---------- */
+function updateProgress(){
+  const pct = Math.round((state.page-1)/(totalPages-1)*100);
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+/* ---------- Toggle Examples ---------- */
+function toggleExample(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('hidden');
+}
+
+/* ---------- QUIZ 1 ---------- */
+const quizSentences = [
+  {txt:'我记得我们举办了一个游戏，是喊出同学的名字并击掌。', ans:'example'},
+  {txt:'我们学校有6栋教学楼。', ans:'number'},
+  {txt:'大家玩得很开心。', ans:'none'},
+  {txt:'例如，你可以带他们去参观图书馆。', ans:'example'},
+  {txt:'公园长达500米，适合慢跑。', ans:'number'},
+  {txt:'新加坡的文化很丰富。', ans:'none'},
+  {txt:'比如，我们可以安排一个认识同学的游戏。', ans:'example'},
+  {txt:'有超过80%的学生觉得活动有帮助。', ans:'number'},
+  {txt:'天气很好，大家都笑了。', ans:'none'},
+  {txt:'例如，例如：晚会里有歌唱表演。', ans:'example'}
+];
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a;}
+function loadQuiz(){
+  const area = document.getElementById('quizArea');
+  area.innerHTML='';
+  const items = shuffle(quizSentences.slice());
+  items.slice(0,10).forEach((s,idx)=>{
+    const id='q'+idx;
+    area.insertAdjacentHTML('beforeend',`
+      <div class="part">
+        <div style="font-weight:700">${idx+1}. ${s.txt}</div>
+        <div style="margin-top:8px">
+          <label><input type="radio" name="${id}" value="example"> 举例子 / Example</label>
+          <label style="margin-left:8px"><input type="radio" name="${id}" value="number"> 列数字 / Number</label>
+          <label style="margin-left:8px"><input type="radio" name="${id}" value="none"> 都不是 / None</label>
+        </div>
+      </div>
+    `);
+  });
+}
+
+function submitQuiz1(){
+  const area = document.getElementById('quizArea');
+  const parts = area.querySelectorAll('.part');
+  let correct = 0;
+  const answers = [];
+  parts.forEach((p,idx)=>{
+    const radios = p.querySelectorAll('input[type=radio]');
+    let user=null;
+    radios.forEach(r=>{if(r.checked) user=r.value});
+    // find the original sentence in our dataset (by text)
+    const text = p.querySelector('div').textContent.replace(/^\d+\.\s*/,'');
+    const original = quizSentences.find(q=>q.txt===text) || quizSentences[idx];
+    if(user && user===original.ans) correct++;
+    answers.push({text, user, correct: user===original.ans});
+  });
+  state.quiz1Score = correct;
+  const result = document.getElementById('quiz1Result');
+  result.classList.remove('hidden');
+  result.innerHTML = `<div style="font-weight:700">Your score: ${correct}/10</div>` + (correct>=7?'<div class="smallmuted">Great job! 很棒！</div>':'<div class="smallmuted">Try again to improve. 再试一次。</div>');
+}
+
+/* ---------- EMAIL BUILDER ---------- */
+function generateEmail(){
+  const greetSel = document.getElementById('greetSelect').value;
+  const greet = greetSel==='custom' ? document.getElementById('greetCustom').value : greetSel;
+  const purpose = document.getElementById('purpose').value || '我写这封电邮是为了和你分享一些建议。';
+  const q1 = document.getElementById('q1').value || '';
+  const q2 = document.getElementById('q2').value || '';
+  const conclusion = document.getElementById('conclusion').value || '总而言之，希望这些建议能帮到你。好了，就此停笔。祝好！';
+
+  const body = `${greet}\n\n${purpose}\n\n${q1}\n\n${q2}\n\n${conclusion}\n\n祝好！\n（你的名字）`;
+  document.getElementById('emailText').textContent = body;
+  document.getElementById('emailOutput').classList.remove('hidden');
+
+  const evalRes = evaluateEmail(body);
+  const evalDiv = document.getElementById('emailEval');
+  evalDiv.style.display='block';
+  evalDiv.innerHTML = `<div style="font-weight:700">Score: ${evalRes.total}/10</div><div style="margin-top:6px">${evalRes.comment}</div>`;
+
+  // assign a simple score for builder (scale 0-10)
+  state.emailBuilderScore = evalRes.total;
+}
+
+function copyEmail(){ navigator.clipboard.writeText(document.getElementById('emailText').textContent).then(()=>alert('Copied to clipboard'));}
+function downloadEmail(){
+  const content = document.getElementById('emailText').textContent;
+  const blob = new Blob([content],{type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download='reply_email.txt'; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Email evaluation (local AI) ---------- */
+function evaluateEmail(text){
+  let score = 0;
+  const comments = [];
+  if(/你好|好久不见|别来无恙/.test(text)){ score+=2; comments.push('✅ 包含问候语'); }
+  if(/比如|例如/.test(text)){ score+=2; comments.push('✅ 有举例子'); }
+  if(/\d+/.test(text) || /超过|多于|大约/.test(text)){ score+=2; comments.push('✅ 有列数字'); }
+  if(/希望/.test(text)){ score+=2; comments.push('✅ 有提出希望'); }
+  if(/祝好|就此停笔|好了，就此停笔/.test(text)){ score+=2; comments.push('✅ 有结束语'); }
+  if(score<6) comments.push('💡 建议：再加入一个例子或数字，使文章更具体。');
+  return {total:score, comment:comments.join('<br>')};
+}
+
+/* ---------- Drag & Drop Email Doctor ---------- */
+const doctorSentences = [
+  '你好！别来无恙！',
+  '我写这封电邮是为了和你分享我的经验。',
+  '比如，我们举办了一个游戏，帮助新生认识同学。',
+  '总的来说，希望这些建议能帮到你。',
+  '祝好！\n（成章）'
+];
+
+function loadDragSentences(){
+  const area = document.getElementById('dragArea');
+  area.innerHTML = '';
+  // shuffle
+  const arr = doctorSentences.slice().sort(()=>Math.random()-0.5);
+  arr.forEach((s, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'sentence';
+    div.draggable = true;
+    div.id = 'ds'+idx;
+    div.innerText = s;
+    div.addEventListener('dragstart', e=>{e.dataTransfer.setData('text/plain', e.target.id)});
+    area.appendChild(div);
+  });
+
+  // make container droppable and support reordering by dragenter
+  area.addEventListener('dragover', e=>{e.preventDefault();});
+  area.addEventListener('drop', e=>{
+    e.preventDefault();
+    const id = e.dataTransfer.getData('text/plain');
+    const dragged = document.getElementById(id);
+    // find element under cursor
+    const after = getDragAfterElement(area, e.clientY);
+    if(after==null) area.appendChild(dragged);
+    else area.insertBefore(dragged, after);
+  });
+}
+
+function getDragAfterElement(container, y){
+  const draggableElements = [...container.querySelectorAll('.sentence:not(.dragging)')];
+  return draggableElements.reduce((closest, child)=>{
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height/2;
+    if(offset < 0 && offset > closest.offset){ return {offset:offset, element:child}; } else { return closest; }
+  }, {offset:-Infinity}).element;
+}
+
+function checkOrder(){
+  const area = document.getElementById('dragArea');
+  const items = [...area.children].map(c=>c.textContent.trim());
+  // compare with correct order
+  const correct = doctorSentences;
+  let matched = 0;
+  for(let i=0;i<correct.length;i++){ if(items[i]===correct[i]) matched++; }
+  state.emailDoctorScore = Math.round(matched / correct.length * 10);
+  const fb = document.getElementById('orderFeedback');
+  fb.classList.remove('hidden');
+  if(matched===correct.length){ fb.innerHTML = `<div style="font-weight:700">✅ Perfect! Structure is correct. Score: ${state.emailDoctorScore}/10</div>`; }
+  else { fb.innerHTML = `<div style="font-weight:700">❌ ${matched} / ${correct.length} in right place. Try again. Score: ${state.emailDoctorScore}/10</div>`; }
+}
+
+/* ---------- Plan a Trip (Interactive story) ---------- */
+function createTripEmail(){
+  const boxes = document.querySelectorAll('input[type=checkbox]');
+  const choices = [...boxes].filter(b=>b.checked);
+  let body = '你好！别来无恙！\n\n我写这封电邮是为了推荐几处新加坡的景点给你和家人参考：\n\n';
+  choices.forEach(c=>{
+    body += c.getAttribute('data-example') + '\n\n';
+  });
+  const extra = document.getElementById('extraSuggest').value;
+  if(extra) body += extra + '\n\n';
+  body += '总而言之，希望这些建议能帮到你。祝好！\n（佳萱）';
+  document.getElementById('tripEmailText').textContent = body;
+  document.getElementById('tripOutput').classList.remove('hidden');
+  const evalRes = evaluateEmail(body);
+  const evalDiv = document.getElementById('tripEval');
+  evalDiv.style.display='block';
+  evalDiv.innerHTML = `<div style="font-weight:700">Score: ${evalRes.total}/10</div><div style="margin-top:6px">${evalRes.comment}</div>`;
+}
+
+/* ---------- Reflection & Leaderboard ---------- */
+function saveReflection(){
+  const name = document.getElementById('studentName').value.trim() || 'Anonymous';
+  const reflection = document.getElementById('reflectionText').value.trim() || '';
+  // compute total score
+  state.totalScore = (state.quiz1Score || 0) + (state.emailBuilderScore || 0) + (state.emailDoctorScore || 0);
+  // load leaderboard
+  let board = JSON.parse(localStorage.getItem('leaderboard_v1')||'[]');
+  board.push({name, score:state.totalScore, reflection, time:Date.now()});
+  board = board.sort((a,b)=>b.score-a.score).slice(0,50);
+  localStorage.setItem('leaderboard_v1', JSON.stringify(board));
+  showLeaderboard(board);
+}
+
+function showLeaderboard(board){
+  document.getElementById('leaderboardCard').classList.remove('hidden');
+  const ol = document.getElementById('leaderboardList');
+  ol.innerHTML = '';
+  board.slice(0,10).forEach((p,idx)=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<strong>${idx+1}. ${escapeHtml(p.name)}</strong> — <span class="score">${p.score}</span> <div class="smallmuted">${new Date(p.time).toLocaleString()}</div>`;
+    ol.appendChild(li);
+  });
+  // scroll to leaderboard
+  document.getElementById('leaderboardCard').scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------- Download All Data ---------- */
+function downloadAllData(){
+  const data = {
+    quiz1Score: state.quiz1Score,
+    emailBuilderScore: state.emailBuilderScore,
+    emailDoctorScore: state.emailDoctorScore,
+    totalScore: state.totalScore,
+    reflection: document.getElementById('reflectionText').value || '',
+    tripDraft: document.getElementById('tripEmailText').textContent || '',
+    generatedEmail: document.getElementById('emailText').textContent || ''
+  };
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='student_data.json'; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- Utility ---------- */
+function escapeHtml(str){ return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+/* ---------- Init ---------- */
+go(1);
+</script>
+</body>
+</html>
